@@ -5,7 +5,7 @@ Analyst: Faizan Shahid
 MITRE ATT&CK: Discovery, Network Service Discovery (T1046)
 
 ## Summary
-I ran an aggressive Nmap scan from my attacker container (172.30.0.20) against my victim container (172.30.0.10) on the isolated soc-lab network and checked whether my detection stack saw it. Suricata detected the scan. Wazuh confirmation recorded below once verified in the dashboard.
+I ran an aggressive Nmap scan from my attacker container (172.30.0.20) against my victim container (172.30.0.10) on the isolated soc-lab network and checked whether my detection stack saw it. Suricata detected the scan and the alert reached Wazuh.
 
 ## Attack
 Command: `nmap -sV -A -T4 172.30.0.10` (nmap 7.94, attacker-01 container)
@@ -27,6 +27,12 @@ Alert in /var/log/suricata/eve.json at 2026-12-18T23:33:58+0100:
 - Multiple matching alerts during the scan window.
 
 Suricata eve.json is forwarded to Wazuh by the soc-host agent (localfile, json format).
+
+Verified in Wazuh Threat Hunting (last 24 hours):
+- 36 Suricata alerts total on agent soc-host, Wazuh rule 86601, level 3
+- 24 of them: "Suricata: Alert - ET SCAN Possible Nmap User-Agent Observed", 18 Dec 2026 22:33:59 GMT
+- 10 ICMPv4 invalid checksum alerts during the OS detection probes, plus 1 applayer protocol mismatch
+- Search that finds them: rule.groups: suricata, or data.src_ip: 172.30.0.20 (30 hits)
 
 ## Analysis
 The detection fired on the Nmap Scripting Engine user agent, not on the port scan pattern itself. A quieter scan (SYN only, no version or script probes) would likely evade this signature. That is a detection gap I will test next, and it motivates a threshold rule on connection rate to a single host plus Zeek conn.log analysis.
