@@ -67,3 +67,10 @@ Build journal: [docs/step-log.md](docs/step-log.md)
 - Lab only. I attack only systems I own, inside the isolated lab network. Nothing targets the internet.
 - Every attack gets a written investigation report before I move to the next one.
 - Real logs and evidence only. No invented results. Detection gaps get written down, not hidden.
+
+## Screenshots
+
+![Agents active](docs/screenshots/agents-active.png)
+![Threat Hunting dashboard](docs/screenshots/threat-hunting-dashboard.png)
+![MITRE ATT&CK view](docs/screenshots/mitre-attack.png)
+![Vulnerability Detection](docs/screenshots/vulnerability-detection.png)
