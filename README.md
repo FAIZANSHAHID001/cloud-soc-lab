@@ -30,7 +30,7 @@ My PC has 8GB RAM, so instead of local VMs I run the lab on a small cloud server
   +--------------------------------------------------+
 ```
 
-I layered detection tools because each sees something the others miss: Wazuh monitors hosts, Suricata matches known-bad traffic signatures, and Zeek (next) records connection behaviour for threat hunting.
+I layered detection tools because each sees something the others miss: Wazuh monitors hosts, Suricata matches known-bad traffic signatures, and Zeek records connection behaviour for threat hunting.
 
 ## Status
 
@@ -39,18 +39,20 @@ I layered detection tools because each sees something the others miss: Wazuh mon
 - [x] Agents enrolled and Active: soc-host, victim-01
 - [x] Suricata 7.0.3, ET Open rules, eve.json into Wazuh
 - [x] Attack 1: Nmap reconnaissance scan, detected, report written
-- [ ] Zeek network monitoring
+- [x] Zeek network monitoring on the lab bridge, JSON conn/http logs into Wazuh
 - [ ] Attack 2: SSH brute force (lab credentials only)
 - [ ] Attack 3: Web attack against lab Apache
 - [ ] Attack 4: Malware simulation (EICAR, suspicious commands)
 - [ ] Attack 5: Data exfiltration simulation
 - [ ] Attack 6: Persistence (new user, cron)
-- [ ] Detection tuning: custom Wazuh rules, dashboards
-- [ ] Rotate Wazuh demo credentials
+- [x] Detection tuning: custom Wazuh rule 100100 (valid-user SSH brute force correlation, level 12, logtest-verified), fail2ban sshd jail actively banning real attacker IPs
+- [x] Rotate Wazuh demo credentials (admin and kibanaserver, verified login)
 
 ## Reports
 
 - [01: Nmap reconnaissance scan against victim-01](reports/01-port-scan.md)
+- [Real-world finding: internet SSH brute force triage](reports/real-world-finding-ssh-bruteforce.md)
+- [02: Custom detection rule and fail2ban response](reports/02-custom-rule-and-fail2ban-response.md)
 
 Build journal: [docs/step-log.md](docs/step-log.md)
 
